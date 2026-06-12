@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File #03</title>
+<style>
+body{margin:0;background:#050505;color:#00ff99;font-family:Courier New, monospace;display:flex;justify-content:center;align-items:center;min-height:100vh;}
+.container{width:90%;max-width:700px;border:1px solid #00ff99;padding:30px;background:#0b0b0b;box-shadow:0 0 25px rgba(0,255,153,.3);}
+h1{text-align:center;letter-spacing:4px;}
+.file{margin:20px 0;padding:15px;background:#101010;border-left:4px solid #00ff99;}
+input{width:100%;padding:12px;background:#111;color:#00ff99;border:1px solid #00ff99;box-sizing:border-box;margin-top:10px;}
+button{width:100%;padding:12px;margin-top:10px;border:none;background:#00ff99;color:#000;font-weight:bold;cursor:pointer;}
+#message{margin-top:15px;text-align:center;}
+#next{display:none;margin-top:20px;text-align:center;padding:15px;border:1px solid #00ff99;}
+a{color:#00ff99;text-decoration:none;font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🕵 CASE FILE #03</h1>
+<div class="file">
+<strong>Detective Log</strong><br><br>
+🐟 Fish can swim.<br>
+🦅 Birds can fly.<br>
+🚶 Humans can walk.<br><br>
+<em>None of these are the clue...</em>
+</div>
+<div class="file">
+<strong>Question</strong><br><br>
+I fly without wings.<br>
+I cry without eyes.<br>
+Nobody can catch me.<br><br>
+ഞാൻ ആരാണ്?
+</div>
+<input type="text" id="answer" placeholder="Enter your answer...">
+<button onclick="checkAnswer()">Submit Evidence</button>
+<div id="message"></div>
+<div id="next">
+<h2>🔓 ACCESS GRANTED</h2>
+<p>Correct Detective.</p>
+<p>Your next clue awaits.</p>
+<a href="https://YOUR-NEXT-CLUE-LINK.com">➜ Open Next Case</a>
+</div>
+</div>
+<script>
+function checkAnswer(){
+let ans=document.getElementById("answer").value.toLowerCase().trim();
+if(ans==="cloud"||ans==="മേഘം"||ans==="megham"){
+document.getElementById("message").innerHTML="✅ Correct! Evidence verified.";
+document.getElementById("next").style.display="block";
+}else{
+document.getElementById("message").innerHTML="❌ Incorrect. Look deeper into the evidence.";
+}}
+</script>
+</body>
+</html>
