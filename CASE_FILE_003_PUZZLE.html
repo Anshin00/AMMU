@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CASE FILE #003</title><style>body{margin:0;background:#111;color:#fff;font-family:Arial;display:flex;justify-content:center;align-items:center;min-height:100vh}.card{width:90%;max-width:800px;background:#1b1b1b;padding:30px;border-radius:20px;text-align:center}input{width:100%;padding:12px}button{padding:12px 20px;margin-top:10px}#hint{position:fixed;top:10px;right:10px}</style></head><body><button id="hint" onclick="alert('Movie & series clues. Multiple spellings accepted.')">ⓘ</button><div class="card"><h1>CASE FILE #003</h1><div id="progress"></div><h2 id="question"></h2><input id="answer"><br><button onclick="checkAnswer()">SUBMIT</button><p id="msg"></p></div><script>
+const levels=[
+{q:"🟢🔴🔺 Which series?",a:["squid game","squidgame"]},
+{q:"Say my name.",a:["heisenberg","walter white","walterwhite"]},
+{q:"I am vengeance. I am the night. I am ____",a:["batman","bruce wayne","brucewayne"]},
+{q:"🧤💎💀 Main MCU villain?",a:["thanos","mad titan","madtitan"]},
+{q:"With great power comes great responsibility. Who?",a:["spider-man","spider man","spiderman","peter parker","peterparker","peter"]},
+{q:"🧟🏹🏍️ Which series?",a:["the walking dead","walking dead","twd"]},
+{q:"What we know is a drop. What we don't know is an ocean.",a:["dark"]},
+{q:"Why so serious?",a:["joker","the joker"]},
+{q:"🚀🦝 Talking raccoon?",a:["rocket","rocket raccoon","rocketraccoon"]},
+{q:"💍🔥🌋 Which trilogy?",a:["lord of the rings","the lord of the rings","lotr"]},
+{q:"I'll be back.",a:["terminator","the terminator","t800","t-800"]},
+{q:"🦖🏝️ Which movie franchise?",a:["jurassic park","jurassic world"]},
+{q:"❄️⛄🦌 Disney movie?",a:["frozen"]},
+{q:"Winter is ______",a:["coming","winter is coming"]},
+{q:'"You know nothing." Who was this said to?',a:["jon snow","jonsnow","john snow","johnsnow","jhon snow","jhonsnow"]}
+];
+let current=0;
+function n(v){return v.toLowerCase().replace(/[^a-z0-9]/g,'');}
+function render(){question.innerText=levels[current].q;progress.innerText='LEVEL '+(current+1)+' / '+levels.length;answer.value='';msg.innerText='';}
+function checkAnswer(){let v=n(answer.value);let ok=levels[current].a.some(x=>n(x)==v);if(ok){current++;if(current>=levels.length){document.body.innerHTML='<div class="card"><h1>🏆 CASE FILE COMPLETED</h1><h2>The North Remembers</h2><p>You solved all 15 clues.</p><a href="https://bit.ly/heytheremadamme" target="_blank"><button>👑 CLAIM THE THRONE</button></a></div>';return;}render();}else{msg.innerText='ACCESS DENIED';}}
+render();
+</script></body></html>
